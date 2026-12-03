@@ -1,0 +1,41 @@
+vendor_id,name,name_local,category,tin,vat_registered,bank_name,bank_account,default_currency,email,phone,payment_terms_days,early_payment_discount,late_payment_penalty,invoice_language
+V001,Maqur Tun LLC,«Մաքուր Տուն» ՍՊԸ,cleaning,00845123,True,Ardshinbank,2470012345678901,AMD,billing@maqurtun.am,+374 10 551201,30,,0.1%/day after due,hy
+V002,Vahan Security LLC,«Վահան Սեքյուրիթի» ՍՊԸ,security,00912456,True,Ameriabank,1570098765432100,AMD,finance@vahansec.am,+374 10 662310,30,,0.1%/day after due,hy
+V003,CoolTech Service LLC,«Քուլթեք Սերվիս» ՍՊԸ,fridge_repair,02234567,True,ACBA Bank,2200033344455566,AMD,invoices@cooltech.am,+374 91 223344,15,2%/10 days,0.2%/day after due,en
+V004,Klimat Pro LLC,ООО «Климат Про»,ac_repair,02345678,True,VTB Armenia,1640011122233344,AMD,buh@klimatpro.am,+374 93 445566,15,,0.2%/day after due,ru
+V005,Paper Plus LLC,«Փեյփեր Փլյուս» ՍՊԸ,receipt_paper,01456789,True,Inecobank,2050077788899900,AMD,sales@paperplus.am,+374 10 334455,30,1%/7 days,,hy
+V006,PaketService LLC,ООО «ПакетСервис»,bags,01567890,False,Converse Bank,1930055566677788,AMD,paket@paketservice.am,+374 77 556677,30,,,ru
+V007,EcoClean Supplies LLC,«Էկոքլին Սափլայզ» ՍՊԸ,cleaning_products,01678901,True,Ameriabank,1570044455566677,AMD,orders@ecoclean.am,+374 10 778899,30,2%/10 days,,en
+V008,Armen Petrosyan (sole proprietor) — Electroservice,«Էլեկտրոսերվիս» Ա/Ձ Արմեն Պետրոսյան,electrical,57812345,False,Evocabank,2420066677788899,AMD,electroservice.ap@gmail.com,+374 94 112233,15,,,hy
+V009,Frost Medical Equipment LLC,«Ֆրոստ Մեդիքալ» ՍՊԸ,fridge_repair,02789012,True,HSBC Armenia,0010011223344556,USD,accounts@frostmed.am,+374 10 990011,30,,0.1%/day after due,en
+V010,ChistoPro LLC,ООО «ЧистоПро»,cleaning,02890123,True,Ardshinbank,2470098712345600,AMD,office@chistopro.am,+374 10 223377,30,,0.1%/day after due,ru
+V011,Lusaber LLC,«Լուսաբեր» ՍՊԸ,consumables,02901234,True,Unibank,2410012398745600,AMD,lusaber@lusaber.am,+374 10 445500,30,1%/7 days,,hy
+V012,Azhur Cleaning LLC,ООО «Ажур Клининг»,cleaning_products,03012345,True,Armeconombank,1630045678912300,AMD,zakaz@azhur.am,+374 98 667788,30,,,ru
+V013,Northline Refrigeration LLC,«Նորթլայն» ՍՊԸ,fridge_repair,03123456,True,Ameriabank,1570077712345000,AMD,billing@northline.am,+374 10 556600,15,2%/10 days,0.2%/day after due,en
+V014,Ararat Guard LLC,«Արարատ Գարդ» ՍՊԸ,security,03234567,True,ACBA Bank,2200012312312300,AMD,acc@araratguard.am,+374 10 330022,30,,0.1%/day after due,hy
+V015,Tsiatsan Plumbing LLC,,plumbing,02171979,True,Unibank,5260181590830166,AMD,info@tsiatsanplumbing.am,+374 10 967017,15,,,hy
+V016,Sevan Clean Service LLC,,cleaning,04032085,True,Inecobank,9960308246281948,AMD,info@sevancleanservice.am,+374 93 202163,15,1%/7 days,,hy
+V017,Kaskad Security LLC,,security,06037344,True,Evocabank,9378657975432319,AMD,info@kaskadsecurity.am,+374 77 401924,15,,0.2%/day after due,ru
+V018,Polar Cooling LLC,,fridge_repair,02153650,False,Converse Bank,2527601895559797,AMD,info@polarcooling.am,+374 77 830901,15,,0.1%/day after due,en
+V019,Veter AC Service LLC,,ac_repair,05154287,True,VTB Armenia,9746507529170342,AMD,info@veteracservice.am,+374 10 274447,30,2%/10 days,0.1%/day after due,ru
+V020,Grand Paper LLC,,receipt_paper,04059205,True,Ardshinbank,2684656321223307,AMD,info@grandpaper.am,+374 91 539297,30,1%/7 days,0.1%/day after due,hy
+V021,Pack&Go LLC,,bags,04502465,True,Ameriabank,2890786666176031,AMD,info@packgo.am,+374 93 729908,15,,,en
+V022,Bio Clean Products LLC,,cleaning_products,08954941,True,VTB Armenia,9281590139624595,AMD,info@biocleanproducts.am,+374 77 603730,30,,,en
+V023,Volt Master LLC,,electrical,02526903,True,Converse Bank,2154728038528084,AMD,info@voltmaster.am,+374 98 484512,15,,,ru
+V024,Hayk Repairs LLC,,general_repair,05687865,True,Inecobank,8885393363387500,AMD,info@haykrepairs.am,+374 98 461004,30,,0.1%/day after due,hy
+V025,Masis Facility LLC,,cleaning,07518548,False,Inecobank,1313735379907511,AMD,info@masisfacility.am,+374 77 287193,30,,,hy
+V026,Dilijan Supplies LLC,,consumables,03615776,True,ACBA Bank,6761222029729975,AMD,info@dilijansupplies.am,+374 10 114934,15,1%/7 days,,hy
+V027,Krasnodar Klimat LLC,,ac_repair,06935510,False,Unibank,6330434839548620,AMD,info@krasnodarklimat.am,+374 98 237115,15,1%/7 days,,ru
+V028,Glass & Door Service LLC,,general_repair,09094788,False,Ameriabank,7290222791805888,AMD,info@glassdoorservice.am,+374 98 159582,15,,0.1%/day after due,en
+V029,Aragats Security LLC,,security,09525445,True,VTB Armenia,0187801759898347,AMD,info@aragatssecurity.am,+374 98 359685,30,1%/7 days,,hy
+V030,SmartLabel LLC,,consumables,03398789,True,ACBA Bank,7261675136134125,AMD,info@smartlabel.am,+374 77 330254,15,2%/10 days,0.2%/day after due,en
+V031,Erebuni Electric LLC,,electrical,08695218,True,Ardshinbank,2326865635515058,AMD,info@erebunielectric.am,+374 77 447600,30,1%/7 days,,hy
+V032,ProKholod LLC,,fridge_repair,09298213,True,Ameriabank,1311440242646288,AMD,info@prokholod.am,+374 93 160320,15,2%/10 days,,ru
+V033,Shine Pro LLC,,cleaning_products,03168032,True,Inecobank,4014193141705864,AMD,info@shinepro.am,+374 10 269291,30,,,en
+V034,Garni Pest Control LLC,,pest_control,09483466,True,Inecobank,3448347824504000,AMD,info@garnipestcontrol.am,+374 98 597822,15,2%/10 days,,hy
+V035,ArmPack LLC,,bags,02186531,True,Converse Bank,6786843353265020,AMD,info@armpack.am,+374 77 271176,15,,0.2%/day after due,hy
+V036,Lux Repair LLC,,general_repair,06427998,True,Converse Bank,8493407224704558,AMD,info@luxrepair.am,+374 91 473905,15,,0.1%/day after due,ru
+V037,Hrazdan Water Service LLC,,plumbing,07609864,True,Converse Bank,6174833801412690,AMD,info@hrazdanwaterservice.am,+374 91 188586,15,1%/7 days,0.2%/day after due,hy
+V038,Office Pro LLC,,consumables,04857765,True,Ardshinbank,5724920868288909,AMD,info@officepro.am,+374 91 768068,30,,0.2%/day after due,en
+V039,Kotayk Clean LLC,,cleaning,08950025,True,Ameriabank,7800837407188181,AMD,info@kotaykclean.am,+374 93 346190,15,,0.2%/day after due,hy
+V040,Teplo Servis LLC,,ac_repair,03238768,True,Ardshinbank,7617409319254499,AMD,info@teploservis.am,+374 77 381828,15,,0.2%/day after due,ru

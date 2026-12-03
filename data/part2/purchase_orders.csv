@@ -1,0 +1,49 @@
+po_number,type,vendor_id,branch_id,item_code,description,quantity,unit,agreed_unit_price,currency,valid_from,valid_to,status
+CT-2026-001,CONTRACT,V001,B01,SRV-CLN,Monthly cleaning service,1,month,220000,AMD,2026-01-01,2026-12-31,active
+CT-2026-002,CONTRACT,V001,B03,SRV-CLN,Monthly cleaning service,1,month,180000,AMD,2026-01-01,2026-12-31,active
+CT-2026-003,CONTRACT,V001,B07,SRV-CLN,Monthly cleaning service,1,month,200000,AMD,2026-01-01,2026-12-31,active
+CT-2026-004,CONTRACT,V010,B09,SRV-CLN,Monthly cleaning service,1,month,190000,AMD,2026-01-01,2026-12-31,active
+CT-2026-005,CONTRACT,V010,B04,SRV-CLN,Monthly cleaning service,1,month,185000,AMD,2026-01-01,2026-12-31,active
+CT-2026-006,CONTRACT,V016,B02,SRV-CLN,Monthly cleaning service,1,month,175000,AMD,2026-01-01,2026-12-31,active
+CT-2026-007,CONTRACT,V016,B05,SRV-CLN,Monthly cleaning service,1,month,175000,AMD,2026-01-01,2026-12-31,active
+CT-2026-010,CONTRACT,V002,B02,SRV-SEC,Monthly security service (guard + alarm monitoring),1,month,300000,AMD,2026-01-01,2026-12-31,active
+CT-2026-011,CONTRACT,V002,B05,SRV-SEC,Monthly security service (guard + alarm monitoring),1,month,300000,AMD,2026-01-01,2026-12-31,active
+CT-2026-012,CONTRACT,V002,B12,SRV-SEC,Monthly security service (guard + alarm monitoring),1,month,320000,AMD,2026-01-01,2026-12-31,active
+CT-2026-013,CONTRACT,V014,B06,SRV-SEC,Monthly security service (alarm monitoring + response),1,month,310000,AMD,2026-01-01,2026-12-31,active
+CT-2026-014,CONTRACT,V014,B08,SRV-SEC,Monthly security service (alarm monitoring + response),1,month,290000,AMD,2026-01-01,2026-12-31,active
+CT-2026-015,CONTRACT,V003,ALL,SRV-FRG,"Medicine fridge maintenance framework: emergency call-outs billed per job, labour 12,000/hour, parts at cost",1,framework,0,AMD,2026-01-01,2026-12-31,active
+PO-2026-0412,PO,V003,B04,FRG-MNT,"Quarterly maintenance, medicine fridge",1,job,65000,AMD,2026-10-20,2026-12-31,open
+PO-2026-0412,PO,V003,B04,FRG-FLT,Condenser filter,2,pcs,8500,AMD,2026-10-20,2026-12-31,open
+PO-2026-0420,PO,V005,B06,PAP-57,Thermal receipt paper roll 57mm,200,roll,450,AMD,2026-10-25,2026-12-31,open
+PO-2026-0425,PO,V006,B03,BAG-M,"Plastic bag with logo, medium",5000,pcs,18,AMD,2026-10-27,2026-12-31,open
+PO-2026-0431,PO,V007,B08,CLN-DIS5,Disinfectant 5L,20,can,3200,AMD,2026-10-28,2026-12-31,open
+PO-2026-0431,PO,V007,B08,CLN-FLR5,Floor cleaner 5L,15,can,2100,AMD,2026-10-28,2026-12-31,open
+PO-2026-0438,PO,V004,B10,AC-MNT,Air conditioner maintenance (per unit),3,unit,18000,AMD,2026-10-30,2026-12-31,open
+PO-2026-0445,PO,V008,B11,ELE-LAB,Electrical works: socket and breaker replacement (labour),1,job,25000,AMD,2026-11-02,2026-12-31,open
+PO-2026-0445,PO,V008,B11,ELE-MAT,Materials: sockets and breaker,1,set,18000,AMD,2026-11-02,2026-12-31,open
+PO-2026-0450,PO,V009,B01,FRG-CAL,"Annual calibration, medicine fridge",2,unit,120,USD,2026-11-02,2026-12-31,open
+PO-2026-0452,PO,V005,B02,PAP-57,Thermal receipt paper roll 57mm,150,roll,450,AMD,2026-11-03,2026-12-31,open
+PO-2026-0455,PO,V007,B05,CLN-GLV,"Nitrile gloves, box of 100",50,box,1900,AMD,2026-11-04,2026-12-31,open
+PO-2026-0460,PO,V005,B07,PAP-57,Thermal receipt paper roll 57mm,300,roll,450,AMD,2026-11-05,2026-12-31,open
+PO-2026-0462,PO,V007,B10,CLN-SAN1,Hand sanitizer 1L,40,bottle,2500,AMD,2026-11-06,2026-12-31,open
+PO-2026-0466,PO,V006,B04,BAG-M,"Plastic bag with logo, medium",3000,pcs,18,AMD,2026-11-09,2026-12-31,open
+PO-2026-0466,PO,V006,B04,BAG-L,"Plastic bag with logo, large",2000,pcs,22,AMD,2026-11-09,2026-12-31,open
+PO-2026-0470,PO,V003,B06,FRG-CMP,"Compressor repair, medicine fridge",1,job,120000,AMD,2026-11-10,2026-12-31,open
+PO-2026-0472,PO,V006,B08,BAG-M,"Plastic bag with logo, medium",8000,pcs,18,AMD,2026-11-11,2026-12-31,open
+PO-2026-0480,PO,V009,B03,FRG-LOG,Temperature data logger replacement and setup,1,job,95000,AMD,2026-11-13,2026-12-31,open
+PO-2026-0484,PO,V007,B11,CLN-MOP,"Mop head, microfiber",30,pcs,1200,AMD,2026-11-16,2026-12-31,open
+PO-2026-0488,PO,V008,B02,ELE-LGT,"Lighting repair, sales floor (labour)",1,job,30000,AMD,2026-11-17,2026-12-31,open
+PO-2026-0501,PO,V012,B01,CLN-GLS,Glass cleaner 750ml,24,bottle,1450,AMD,2026-11-25,2027-01-31,open
+PO-2026-0501,PO,V012,B01,CLN-SPG,Cleaning sponge,100,pcs,120,AMD,2026-11-25,2027-01-31,open
+PO-2026-0503,PO,V011,B10,CON-TWL,"Paper towels, pack",60,pack,650,AMD,2026-11-26,2027-01-31,open
+PO-2026-0503,PO,V011,B10,CON-TRB,"Garbage bags 120L, roll",40,roll,900,AMD,2026-11-26,2027-01-31,open
+PO-2026-0505,PO,V013,B05,FRG-PM,"Preventive maintenance, medicine fridge",2,unit,30000,AMD,2026-11-27,2027-01-31,open
+PO-2026-0505,PO,V013,B05,FRG-GSK,Door gasket,2,pcs,9000,AMD,2026-11-27,2027-01-31,open
+PO-2026-0505,PO,V013,B05,FRG-REF,Refrigerant top-up,1,job,12000,AMD,2026-11-27,2027-01-31,open
+PO-2026-0390,PO,V005,B01,PAP-57,Thermal receipt paper roll 57mm,250,roll,450,AMD,2026-10-01,2026-10-31,closed
+PO-2026-0395,PO,V007,B03,CLN-DIS5,Disinfectant 5L,10,can,3200,AMD,2026-10-03,2026-10-31,closed
+PO-2026-0401,PO,V006,B09,BAG-M,"Plastic bag with logo, medium",4000,pcs,18,AMD,2026-10-08,2026-11-30,closed
+PO-2026-0408,PO,V004,B07,AC-MNT,Air conditioner maintenance (per unit),2,unit,18000,AMD,2026-10-15,2026-11-30,closed
+PO-2026-0492,PO,V005,B09,PAP-57,Thermal receipt paper roll 57mm,200,roll,450,AMD,2026-11-20,2026-12-31,open
+PO-2026-0494,PO,V007,B12,CLN-GLV,"Nitrile gloves, box of 100",40,box,1900,AMD,2026-11-20,2026-12-31,open
+PO-2026-0497,PO,V013,B01,FRG-PM,"Preventive maintenance, medicine fridge",1,unit,30000,AMD,2026-11-23,2026-12-31,open

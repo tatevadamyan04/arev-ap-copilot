@@ -1,0 +1,36 @@
+confirmation_id,branch_id,vendor_id,po_number,description,quantity_confirmed,type,confirmed_date,signed_by
+BC-1101,B01,V001,CT-2026-001,Cleaning service November 2026,1,work_completed,2026-11-30,Narine Grigoryan
+BC-1102,B03,V001,CT-2026-002,Cleaning service November 2026,1,work_completed,2026-11-30,Ani Hovhannisyan
+BC-1103,B07,V001,CT-2026-003,Cleaning service November 2026,1,work_completed,2026-12-03,Lilit Harutyunyan
+BC-1104,B09,V010,CT-2026-004,Cleaning service November 2026,1,work_completed,2026-12-02,Sona Mkrtchyan
+BC-1105,B02,V002,CT-2026-010,Security service November 2026,1,work_completed,2026-11-30,Gor Manukyan
+BC-1106,B05,V002,CT-2026-011,Security service November 2026,1,work_completed,2026-11-30,Mariam Petrosyan
+BC-1107,B12,V002,CT-2026-012,Security service November 2026,1,work_completed,2026-12-04,Vahe Simonyan
+BC-1108,B06,V014,CT-2026-013,Security service November 2026,1,work_completed,2026-12-01,Tigran Sahakyan
+BC-1110,B04,V003,PO-2026-0412,"Quarterly fridge maintenance done, 2 filters replaced",1,work_completed,2026-11-05,Karen Avetisyan
+BC-1111,B06,V005,PO-2026-0420,Receipt paper rolls 57mm,200,goods_received,2026-11-04,Tigran Sahakyan
+BC-1112,B03,V006,PO-2026-0425,Plastic bags medium,5000,goods_received,2026-11-05,Ani Hovhannisyan
+BC-1113,B08,V007,PO-2026-0431,"Disinfectant 20 cans, floor cleaner 15 cans",35,goods_received,2026-11-06,Hayk Vardanyan
+BC-1114,B10,V004,PO-2026-0438,"AC maintenance, 3 units",3,work_completed,2026-11-07,Arsen Khachatryan
+BC-1115,B11,V008,PO-2026-0445,Sockets and breaker replaced,1,work_completed,2026-11-09,Elen Davtyan
+BC-1116,B01,V009,PO-2026-0450,Calibration of 2 fridges,2,work_completed,2026-11-10,Narine Grigoryan
+BC-1117,B02,V005,PO-2026-0452,Receipt paper rolls 57mm,150,goods_received,2026-11-10,Gor Manukyan
+BC-1118,B05,V007,PO-2026-0455,Nitrile gloves 50 boxes,50,goods_received,2026-11-11,Mariam Petrosyan
+BC-1119,B07,V005,PO-2026-0460,Receipt paper rolls 57mm,300,goods_received,2026-11-14,Lilit Harutyunyan
+BC-1120,B10,V007,PO-2026-0462,Hand sanitizer 40 bottles,40,goods_received,2026-11-12,Arsen Khachatryan
+BC-1121,B04,V006,PO-2026-0466,"Plastic bags: 3000 medium, 2000 large",5000,goods_received,2026-11-13,Karen Avetisyan
+BC-1122,B08,V006,PO-2026-0472,Plastic bags medium (6 boxes of 1000),6000,goods_received,2026-11-16,Hayk Vardanyan
+BC-1123,B03,V009,PO-2026-0480,Temperature logger replaced,1,work_completed,2026-11-18,Ani Hovhannisyan
+BC-1124,B11,V007,PO-2026-0484,Mop heads 30 pcs,30,goods_received,2026-11-19,Elen Davtyan
+BC-1125,B02,V008,PO-2026-0488,Lighting repaired,1,work_completed,2026-11-20,Gor Manukyan
+BC-1126,B12,V004,,"EMERGENCY: AC not cooling, compressor replaced",1,work_completed,2026-11-21,Vahe Simonyan
+BC-1127,B09,V003,,"EMERGENCY: fridge at 14°C, thermostat replaced same day",1,work_completed,2026-11-24,Sona Mkrtchyan
+BC-1201,B04,V003,,"EMERGENCY: fridge fan not working, fan motor replaced",1,work_completed,2026-12-04,Karen Avetisyan
+BC-1202,B01,V012,PO-2026-0501,"Glass cleaner 24, sponges 100",124,goods_received,2026-12-03,Narine Grigoryan
+BC-1203,B10,V011,PO-2026-0503,"Paper towels 60 packs, garbage bags 40 rolls",100,goods_received,2026-12-04,Arsen Khachatryan
+BC-1204,B05,V013,PO-2026-0505,"Maintenance of 2 fridges, gaskets, refrigerant",1,work_completed,2026-12-05,Mariam Petrosyan
+BC-1090,B01,V005,PO-2026-0390,Receipt paper rolls 57mm,250,goods_received,2026-10-06,Narine Grigoryan
+BC-1091,B03,V007,PO-2026-0395,Disinfectant 10 cans,10,goods_received,2026-10-08,Ani Hovhannisyan
+BC-1092,B09,V006,PO-2026-0401,Plastic bags medium,4000,goods_received,2026-10-20,Sona Mkrtchyan
+BC-1093,B07,V004,PO-2026-0408,AC maintenance 2 units,2,work_completed,2026-10-29,Lilit Harutyunyan
+BC-1128,B09,V005,PO-2026-0492,Receipt paper rolls 57mm,200,goods_received,2026-11-26,Sona Mkrtchyan
