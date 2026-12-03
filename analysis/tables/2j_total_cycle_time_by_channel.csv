@@ -1,0 +1,4 @@
+channel,count,median_days,p90_days
+paper,264,19.65,31.65
+whatsapp,70,17.64,24.75
+email,545,15.66,25.66

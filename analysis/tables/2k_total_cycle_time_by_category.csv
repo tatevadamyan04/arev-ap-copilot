@@ -1,0 +1,13 @@
+category,count,median_days,p90_days
+general_repair,44,18.64,28.34
+ac_repair,81,18.63,30.64
+bags,94,17.65,28.63
+plumbing,34,17.65,29.74
+cleaning,36,17.64,27.14
+fridge_repair,91,17.64,28.66
+receipt_paper,116,17.64,26.15
+security,36,17.64,24.65
+cleaning_products,131,17.63,26.65
+electrical,66,17.63,29.14
+pest_control,36,17.14,24.14
+consumables,114,15.64,26.65

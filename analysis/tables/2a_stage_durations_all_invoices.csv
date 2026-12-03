@@ -1,0 +1,9 @@
+,stage,count,median_days,p90_days,mean_days,max_days
+0,invoice_date -> received,897,1.62,5.67,2.26,7.73
+1,received -> entered,897,0.94,2.84,1.58,3.99
+2,entered -> checked,897,2.19,4.28,2.49,6.31
+3,query loop (1st problem -> last reply),229,6.61,14.09,8.11,24.82
+4,clean -> confirmed,893,2.01,8.92,3.48,23.89
+5,confirmed -> approved,879,2.96,11.04,4.4,18.35
+6,approved -> paid,879,3.12,3.2,2.45,5.03
+7,TOTAL invoice_date -> paid,879,17.64,27.65,18.58,52.64

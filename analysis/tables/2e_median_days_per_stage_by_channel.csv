@@ -1,0 +1,4 @@
+,invoice_date -> received,received -> entered,entered -> checked,query loop (1st problem -> last reply),clean -> confirmed,confirmed -> approved,approved -> paid,TOTAL invoice_date -> paid,n
+email,0.74,0.85,2.21,6.2,1.97,3.34,3.12,15.66,555.0
+paper,4.66,2.78,2.15,6.86,2.1,2.64,3.13,19.65,271.0
+whatsapp,1.41,0.84,2.19,6.65,2.02,2.59,3.13,17.64,71.0

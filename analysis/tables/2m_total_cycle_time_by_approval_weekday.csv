@@ -1,0 +1,8 @@
+approval_weekday,count,median_days,p90_days
+Sunday,5,22.64,29.25
+Wednesday,260,19.63,30.64
+Saturday,589,16.65,26.63
+Friday,11,15.66,28.65
+Thursday,12,15.64,25.66
+Tuesday,1,9.65,9.65
+Monday,1,8.63,8.63

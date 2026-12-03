@@ -1,0 +1,8 @@
+,invoice_date -> received,received -> entered,entered -> checked,query loop (1st problem -> last reply),clean -> confirmed,confirmed -> approved,approved -> paid,TOTAL invoice_date -> paid,n
+Monday,1.74,0.76,2.1,,1.87,0.96,1.2,8.63,1.0
+Tuesday,0.61,0.87,5.11,,0.86,0.21,2.0,9.65,1.0
+Wednesday,1.65,0.92,2.2,7.03,2.2,5.35,0.79,19.63,260.0
+Thursday,1.54,1.83,1.73,11.93,1.78,0.71,4.65,15.64,12.0
+Friday,1.64,0.96,2.21,11.12,1.7,0.58,4.03,15.66,11.0
+Saturday,1.6,0.96,2.19,6.06,1.96,2.68,3.14,16.65,589.0
+Sunday,3.44,0.92,2.15,6.89,9.68,0.67,2.03,22.64,5.0

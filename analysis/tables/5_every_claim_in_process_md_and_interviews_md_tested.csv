@@ -1,0 +1,30 @@
+,claim,who,data says,verdict
+0,Invoices arrive by email; some on paper via the branch,founder (process.md),"email 62%, paper 30%, whatsapp 8%",TRUE
+1,Arrival to entry: same day,founder (process.md),"median 0.94 d, p90 2.84 d",TRUE
+2,Entry and check: 1-2 days,founder (process.md),"entered->checked median 2.19 d, p90 4.29 d",TRUE
+3,"Branch confirms in parallel, same day",founder (process.md),"confirmation is NEVER in parallel: 893/893 confirmations happen after the check. Median clean->confirmed 2.01 d, p90 8.92 d",FALSE
+4,"I approve within 24 hours, every day",founder (process.md + interview),"only 18% approved within 24h of being confirmed. Median 2.96 d, p90 11.04 d",FALSE
+5,Payment: next day,founder (process.md),"approved->paid median 3.12 d, p90 3.20 d",FALSE
+6,Total about 5 working days,founder (process.md),"median 17.6 calendar days, p90 27.6; the fastest invoice in 3 months took 6.6 d and only 2 of 879 were paid within 7 days",FALSE
+7,Data entry is where the days go; OCR would fix it,founder (process.md + interview),entry is 17% of hands-on minutes and 0.94 d of a 17.6 d cycle (5.4%). Removing it entirely cannot move the median below 16.7 d,FALSE
+8,I approve on Saturdays when I sit down properly,founder (interview),67% of all approvals land on Saturday,TRUE
+9,Was abroad 2 weeks in October; nothing urgent waited,founder (interview),"18 consecutive days with zero approvals, ending 28 Oct; the catch-up batch that day approved 176 invoices, the worst of which had been sitting confirmed and ready for 18 days",FALSE
+10,CoolTech is being unreasonable refusing call-outs,founder (interview),CoolTech invoices take median 15.6 d to pay against 15-day terms; 53% are late,FALSE
+11,Would like suppliers paid in 7-10 days,founder (interview),10% of invoices are paid within 10 days,NOT MET
+12,An invoice takes me five minutes to enter,accountant,"median entered effort 6 min, mean 6.0 min",TRUE
+13,Typing is not what takes time; it is everything after,accountant,hands-on work is 0.11% of elapsed time (27 min inside 17.6 days),TRUE
+14,"First week of the month, checking falls behind",accountant,"median is only 2.1 h worse in days 1-7 (2.25 vs 2.16 d), but the tail is: p90 5.23 d vs 4.20 d, mean 3.00 vs 2.28",PARTLY TRUE (tail only)
+15,About a quarter of invoices have a problem,accountant,26% (229 of 897) hit the query loop,ROUGHLY TRUE
+16,"Most common problems: price, missing order number, VAT/total",accountant,"top three: PRICE_MISMATCH 37%, MISSING_PO_REFERENCE 20%, VAT_OR_TOTAL_ERROR 15%",TRUE
+17,"Queries are slow; some reply in a day, some in a week; sometimes the correction has a new mistake",accountant,"query loop median 6.6 d, p90 14.1 d; 28% need a 2nd round",TRUE
+18,I only ask the branch to confirm once the invoice is correct,accountant,893/893 confirmations happen after the check; 0 before,TRUE
+19,"Most pharmacists confirm same day; Erebuni, Avan, Nubarashen need reminding",accountant,named three: median 7.71 d vs 1.59 d for the other nine branches,TRUE
+20,The founder approves on Saturday; if he travels nothing moves,accountant,67% of approvals on Saturday; longest zero-approval run 18 days,TRUE
+21,I upload transfers on Tuesdays and Thursdays,accountant,100% of payments land on Tue/Thu,TRUE
+22,Paper invoices come by Friday courier and can be a week old,accountant,100% of paper invoices are received on a Friday; invoice_date->received median 4.7 d vs 0.7 d for email,TRUE
+23,We never make the early-payment discount window,accountant,16 of 419 discount-eligible invoices paid in time,TRUE
+24,Erebuni: Anahit's WhatsApp request gets lost in 200 messages/day,pharmacist (Erebuni),"Erebuni clean->confirmed median 7.80 d, p90 12.84 d",TRUE
+25,Erebuni: I'm asked to confirm two weeks after the work,pharmacist (Erebuni),"Erebuni invoice_date->confirmed median 15.6 d, p90 24.4 d",TRUE
+26,Arabkir: I confirm everything the same day,pharmacist (Arabkir),"Arabkir clean->confirmed median 1.67 d, p90 2.97 d - not literally same-day, but 4.6x faster than the three slow branches",ROUGHLY TRUE
+27,"Arabkir: the problem is not the branches, it is the approval",pharmacist (Arabkir),clean->confirmed median 2.01 d vs confirmed->approved 2.96 d and approved->paid 3.12 d,TRUE
+28,"Arabkir: let the accountant approve invoices under 50,000 AMD",pharmacist (Arabkir),"269 invoices (31%) are under 50,000 AMD but only 11% of the money; they still wait 3.0 d for approval",WORTH DOING
