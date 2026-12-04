@@ -45,8 +45,14 @@ def run(
                f"({report.processed} processed, {report.skipped} already done)")
     for outcome, count in sorted(report.counts().items()):
         typer.echo(f"  {outcome:<18} {count}")
+    # A bare "cost $0.0000" is indistinguishable from a provider that never got
+    # called, so say which it is: tokens were spent, we just were not told the
+    # price. Only worth saying when there was something to price.
+    priced = settings.price_in_per_mtok or settings.price_out_per_mtok
+    cost = (f"cost ${float(report.usage.cost_usd):.4f}" if priced
+            else "cost unpriced (set PRICE_IN_PER_MTOK / PRICE_OUT_PER_MTOK)")
     typer.echo(f"  tokens {report.usage.tokens_in:,} in / {report.usage.tokens_out:,} out"
-               f"   cost ${float(report.usage.cost_usd):.4f}")
+               f"   {cost}")
     typer.echo(f"  written to {out}/outcomes.json, outcomes.csv, queue.json, "
                f"queries/, log.jsonl")
 

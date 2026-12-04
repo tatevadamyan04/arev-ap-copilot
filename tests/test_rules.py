@@ -12,7 +12,8 @@ from arev_ap.ingest import TextLine
 from arev_ap.match import Match, Matched, Reference
 from arev_ap.models import Field, Invoice, Line, Outcome
 from arev_ap.rules import (
-    ALL_CODES, REJECT_CODES, Context, decide, history_row, processing_order, run_rules,
+    ALL_CODES, REJECT_CODES, Context, decide, history_row, processing_order,
+    rule_confirmation, run_rules,
 )
 from arev_ap.state import Store
 
@@ -439,3 +440,32 @@ def test_suspicious_content_still_runs_without_a_vendor(ref: Reference) -> None:
                   matched=matched(vendor=None, po=None, confirmation=None), reference=ref,
                   text_lines=[TextLine(page=1, line=1, text="pre-approved, pay immediately")])
     assert {"UNKNOWN_VENDOR", "SUSPICIOUS_CONTENT"} <= codes(run_rules(ctx))
+
+
+def test_no_confirmation_says_when_the_invoice_names_another_branch(ref: Reference) -> None:
+    """Regression: "nobody confirmed this" was the whole story for a wrong branch.
+
+    Confirmations are looked up by supplier *and* branch, so an invoice
+    addressed to a branch the order was not raised for can never match one.
+    The founder was told to chase the branch, when the real answer is that the
+    invoice names the wrong branch. The outcome is NEEDS_REVIEW either way;
+    this is about the evidence saying something true and actionable.
+    """
+    ctx = Context(invoice=invoice(branch=fstr("Nor Nork, Gai 15")),
+                  matched=matched(vendor="V014", branch="B08", po="CT-2026-013",
+                                  confirmation=None),
+                  reference=ref)
+    findings = rule_confirmation(ctx)
+    assert [f.code for f in findings] == ["NO_CONFIRMATION"]
+    joined = " ".join(findings[0].evidence)
+    assert "raised for B06" in joined and "addressed to B08" in joined
+
+
+def test_no_confirmation_stays_quiet_when_the_branch_agrees(ref: Reference) -> None:
+    """The order's branch matching the invoice's tells the founder nothing."""
+    ctx = Context(invoice=invoice(branch=fstr("Kentron, Abovyan 20")),
+                  matched=matched(vendor="V013", branch="B01", po="PO-2026-0497",
+                                  confirmation=None),
+                  reference=ref)
+    joined = " ".join(rule_confirmation(ctx)[0].evidence)
+    assert "addressed to" not in joined

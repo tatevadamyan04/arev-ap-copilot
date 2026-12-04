@@ -290,13 +290,27 @@ def rule_confirmation(ctx: Context) -> list[Finding]:
     """policy.md 4: never approve goods or work nobody has confirmed."""
     if ctx.matched.confirmation.found:
         return []
+    evidence = [
+        on_invoice(ctx.invoice, ctx.invoice.branch, "branch on the invoice"),
+        f"branch_confirmations.csv: {ctx.matched.confirmation.how}",
+    ]
+    # A confirmation is looked up by supplier *and branch*, so an invoice that
+    # names a different branch than the order was raised for always comes back
+    # unconfirmed. Reporting only "nobody confirmed this" sends the founder to
+    # ask the branch, when the answer is that the invoice names the wrong one.
+    # This only adds evidence - the outcome is NEEDS_REVIEW either way.
+    if ctx.matched.branch.found:
+        ordered_for = {b for b in ctx.po_rows()[col("purchase_orders", "branch_id")]
+                       if b and b != "ALL"}
+        if ordered_for and ctx.matched.branch.value not in ordered_for:
+            evidence.append(
+                f"purchase_orders.csv: {ctx.matched.po.value} was raised for "
+                f"{'/'.join(sorted(ordered_for))}, but this invoice is addressed to "
+                f"{ctx.matched.branch.value} - no branch can confirm another branch's order")
     return [Finding(
         code="NO_CONFIRMATION",
         message="No branch confirmation that these goods arrived or this work was done.",
-        evidence=[
-            on_invoice(ctx.invoice, ctx.invoice.branch, "branch on the invoice"),
-            f"branch_confirmations.csv: {ctx.matched.confirmation.how}",
-        ],
+        evidence=evidence,
     )]
 
 

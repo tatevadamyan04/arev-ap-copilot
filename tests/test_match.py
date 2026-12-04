@@ -279,3 +279,34 @@ def test_a_contract_covering_every_branch_does_not_name_one(ref: Reference) -> N
     if every.empty:
         pytest.skip("no ALL-branch contract in the reference data")
     assert branch_from_order(every.iloc[0][col("purchase_orders", "po_number")], ref) is None
+
+
+def test_every_branch_alias_still_resolves_to_its_own_branch() -> None:
+    """The safety net for any change to branch scoring."""
+    from arev_ap.match import BRANCH_ALIASES, match_branch
+    wrong = [(bid, alias, match_branch(f"Branch: {alias}, Yerevan").value)
+             for bid, aliases in BRANCH_ALIASES.items() for alias in aliases
+             if match_branch(f"Branch: {alias}, Yerevan").value != bid]
+    assert wrong == []
+
+
+def test_a_place_that_is_not_a_branch_does_not_fuzzy_match_one() -> None:
+    """Regression: a short alias scored ~100 against any longer similar word.
+
+    `partial_ratio` takes the best-matching *substring*, so the four-letter
+    alias "Ավան" scored 86/100 against "Վանաձոր" - a town with no branch in it
+    - and the confirmation lookup went to the wrong branch. The fuzzy pass now
+    compares an alias against same-sized pieces of the line.
+    """
+    from arev_ap.match import match_branch
+    for text in ["Վանաձոր, Տիգրան Մեծի 5", "Gyumri, Abovyan 3", "Branch: Sevan",
+                 "Ashtarak 12", "Վաղարշապատ", "Dilijan"]:
+        assert match_branch(text).value is None, text
+
+
+def test_a_misspelt_branch_still_resolves() -> None:
+    """Rejecting Vanadzor must not cost us tolerance for a real OCR slip."""
+    from arev_ap.match import match_branch
+    assert match_branch("Shengavlt").value == "B06"
+    assert match_branch("Կենտրոև, Աբովյան 20").value == "B01"
+    assert match_branch("NorNork, Gai 15").value == "B08"

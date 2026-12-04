@@ -11,6 +11,7 @@ given a closed list and its answer is rejected if it is not in that list.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
@@ -163,6 +164,25 @@ def match_vendor(name: str | None, tin: str | None, ref: Reference) -> Match:
 
 
 # ------------------------------------------------------------------ branch
+def _house_numbers(text: str) -> tuple[str, ...]:
+    """The digit runs in an address fragment, in order."""
+    return tuple(re.findall(r"\d+", text))
+
+
+def _windows(text: str, words: int) -> list[str]:
+    """Runs of `words` consecutive words, plus one shorter and one longer.
+
+    Comparing an alias against same-sized pieces of the line is what keeps a
+    fuzzy score meaningful; the neighbouring sizes absorb a split or joined
+    word ("Nor Nork" printed "NorNork").
+    """
+    tokens = text.split()
+    out = []
+    for size in {max(1, words - 1), words, words + 1}:
+        out += [" ".join(tokens[i:i + size]) for i in range(len(tokens) - size + 1)]
+    return out
+
+
 def match_branch(text: str | None) -> Match:
     """Resolve a printed branch name or address to a branch id, in any language."""
     if not text or not text.strip():
@@ -173,12 +193,31 @@ def match_branch(text: str | None) -> Match:
         if alias and alias in needle:
             return Match(branch, how=f"branch alias {alias!r} found in the text", score=100.0)
 
-    best = process.extractOne(needle, [a for a, _ in _BRANCH_LOOKUP], scorer=fuzz.partial_ratio)
-    if best is None or best[1] < NAME_THRESHOLD:
+    # The exact pass above already catches an alias that is present. This pass
+    # exists only to survive a typo or an OCR slip, so it must compare the
+    # alias against a piece of text the same size. `partial_ratio` over the
+    # whole line does the opposite: it takes the best-matching substring, so a
+    # four-letter alias scores ~100 against any longer word sharing four
+    # letters - "Վանաձոր", which is not a branch at all, matched "Ավան" 86/100
+    # and sent the confirmation lookup to the wrong branch.
+    best_branch, best_score, best_alias = None, 0.0, ""
+    for alias, branch in _BRANCH_LOOKUP:
+        if not alias:
+            continue
+        for window in _windows(needle, len(alias.split())):
+            # A house number is identifying, not a field where a typo is
+            # plausible: "Abovyan 3" in Gyumri scored 84 against our
+            # "Abovyan 20", which is a different building in a different city.
+            if _house_numbers(alias) and _house_numbers(alias) != _house_numbers(window):
+                continue
+            score = fuzz.ratio(alias, window)
+            if score > best_score:
+                best_branch, best_score, best_alias = branch, float(score), alias
+    if best_branch is None or best_score < NAME_THRESHOLD:
         return Match(None, how=f"no branch alias scored {NAME_THRESHOLD}+"
-                     + (f" (best {best[1]:.0f})" if best else ""))
-    return Match(_BRANCH_LOOKUP[best[2]][1], how=f"branch alias matched {best[1]:.0f}/100",
-                 score=float(best[1]))
+                     + (f" (best {best_score:.0f})" if best_score else ""))
+    return Match(best_branch, score=best_score,
+                 how=f"branch alias {best_alias!r} matched {best_score:.0f}/100")
 
 
 # --------------------------------------------------------------------- PO
