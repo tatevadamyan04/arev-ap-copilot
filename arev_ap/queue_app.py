@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
 
@@ -24,6 +25,20 @@ Action = Literal["approve", "return", "reject"]
 ACTIONS = ("approve", "return", "reject")
 
 ORDER = ("READY_TO_APPROVE", "NEEDS_REVIEW", "REJECT")
+
+
+def money(raw: object) -> str:
+    """Amounts side by side are only comparable if they are formatted alike.
+
+    The queue showed "90000" next to "372000.00" because each came straight
+    from whatever the invoice printed.
+    """
+    if raw in (None, ""):
+        return "?"
+    try:
+        return f"{Decimal(str(raw)):,.2f}"
+    except (ArithmeticError, ValueError):
+        return str(raw)
 
 
 @dataclass
@@ -130,7 +145,7 @@ def render_text(queue: Queue) -> str:
             out.append(f"      supplier {item.get('supplier') or '?'}   "
                        f"branch {item.get('branch') or '?'}   "
                        f"order {item.get('order') or '-'}   "
-                       f"total {item.get('total') or '?'} {item.get('currency') or ''}")
+                       f"total {money(item.get('total'))} {item.get('currency') or ''}")
             if item.get("low_confidence_fields"):
                 out.append(f"      low confidence: {', '.join(item['low_confidence_fields'])}")
             for finding in item.get("findings") or []:
@@ -193,7 +208,7 @@ def main() -> None:  # pragma: no cover - exercised by hand, not in tests
                         "field": ["supplier", "branch", "order", "invoice number", "total"],
                         "value": [item.get("supplier") or "-", item.get("branch") or "-",
                                   item.get("order") or "-", item.get("invoice_number") or "-",
-                                  f"{item.get('total') or '-'} {item.get('currency') or ''}"],
+                                  f"{money(item.get('total'))} {item.get('currency') or ''}"],
                     })
                     if item.get("low_confidence_fields"):
                         st.warning("Not found on the line the model cited: "
