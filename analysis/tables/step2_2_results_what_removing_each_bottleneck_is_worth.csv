@@ -1,0 +1,10 @@
+scenario,median_days,days_saved,paid_in_10d_%,discounts_won,penalties_avoided,downtime_avoided,staff_released,TOTAL_amd_per_month,callouts_still_delayed
+Today (no change) - must come out at zero,17.6,0.0,9.6,0,0,0,0,0,7
+B1 Automated intake (arrival to checked),13.6,4.0,28.0,32563,26358,175000,353094,587016,5
+B2 Next-day approval,13.6,4.0,20.5,11778,22655,125000,0,159433,6
+B3 Erebuni/Avan/Nubarashen confirm normally,15.6,2.0,12.8,4497,20201,0,0,24698,7
+-- Daily payment runs,15.6,2.0,15.7,7815,10942,125000,0,143758,6
+-- Paper suppliers send email,16.6,1.0,12.7,3143,10037,75000,0,88180,6
+== Top 3 together (intake + approval + daily payment),7.6,10.0,61.0,76157,50144,250000,353094,729396,4
+== All five together,4.6,13.0,79.9,119272,60182,250000,353094,782548,4
+"OCR only, NET of its 75,000 AMD/month cost",16.6,1.0,11.3,1951,5840,0,77797,10588,7

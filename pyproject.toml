@@ -10,14 +10,19 @@ requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.2",
     "pymupdf>=1.24",
+    # EXIF orientation on photographed invoices. Arrives with streamlit anyway,
+    # but ingest.py depends on it directly, so it is declared directly.
+    "pillow>=10.0",
     "pydantic>=2.7",
     "typer>=0.12",
     "tenacity>=8.3",
     "rapidfuzz>=3.9",
     "streamlit>=1.36",
     "python-dotenv>=1.0",
-    # LLM provider SDK. Swap this together with arev_ap/llm.py if LLM_PROVIDER changes.
+    # LLM provider SDKs. The pipeline talks to whichever LLM_PROVIDER names;
+    # both are declared so either can be selected without reinstalling.
     "anthropic>=0.40",
+    "openai>=1.40",
 ]
 
 [project.optional-dependencies]

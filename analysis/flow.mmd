@@ -1,0 +1,13 @@
+flowchart TD
+    I([Invoice date]) -->|"email 0.7 d<br/>paper 4.7 d"| R[Arrives at the office]
+    R -->|"0.9 d"| E[Anahit types it in<br/><i>6 min of work</i>]
+    E -->|"2.2 d"| C{Checked against<br/>the order}
+    C -->|"problem: 26% of invoices"| Q[Query written by hand<br/><i>23 min of work</i>]
+    Q -->|"6.6 d waiting for the supplier<br/>64 need a 2nd round"| K
+    C -->|"clean: 74%"| K[Invoice is correct]
+    K -->|"nine branches 1.6 d<br/><b>Erebuni/Avan/Nubarashen 7.7 d</b>"| B[Branch confirms]
+    B -->|"<b>3.0 d</b><br/>67% Sat, 30% Wed"| A[Founder approves]
+    A -->|"3.1 d<br/>Tue and Thu only"| P([Paid])
+
+    classDef slow fill:#ffe0e0,stroke:#c00,stroke-width:2px
+    class C,B,A slow

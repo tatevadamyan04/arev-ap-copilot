@@ -1,0 +1,4 @@
+measure,observed,modelled
+median approved -> paid,3.12,3.11
+median total invoice -> paid,17.64,17.62
+delayed call-outs reproduced,7.0,7.0

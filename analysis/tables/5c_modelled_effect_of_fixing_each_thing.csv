@@ -1,0 +1,6 @@
+,scenario,median_days,p90_days,paid_within_10d_%,days_saved_vs_today
+0,Today,17.6,27.6,9.8,0.0
+1,A. Automate typing + checking (Part 2),13.7,22.8,31.2,3.9
+2,"B. A + ask the branch at arrival, not after the check",11.9,21.5,38.6,5.8
+3,C. B + founder approves daily instead of Sat/Wed,7.7,16.1,68.1,9.9
+4,D. C + paper suppliers send a photo or email,6.8,14.6,78.3,10.9

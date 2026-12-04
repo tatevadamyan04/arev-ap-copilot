@@ -28,13 +28,21 @@ class Settings:
     data_dir: Path
     out_dir: Path
     llm_cache: bool
+    #: Set for any OpenAI-compatible endpoint (Gemini, Together, vLLM, OpenAI).
+    #: Optional and last so existing callers keep working.
+    llm_base_url: str | None = None
 
 
 def load_settings() -> Settings:
     """Read settings from .env plus the real environment."""
     load_dotenv()
+    base_url = os.getenv("LLM_BASE_URL", "").strip() or None
+    # An OpenAI-compatible endpoint is identified by its base URL. Gemini,
+    # Together, vLLM and OpenAI itself all speak the same wire format, so one
+    # client covers them; the base URL is what picks the provider.
+    default_provider = "openai" if base_url else "anthropic"
     return Settings(
-        llm_provider=os.getenv("LLM_PROVIDER", "anthropic"),
+        llm_provider=os.getenv("LLM_PROVIDER", default_provider),
         llm_api_key=os.getenv("LLM_API_KEY", ""),
         llm_model=os.getenv("LLM_MODEL", "claude-opus-5"),
         llm_vision_model=os.getenv("LLM_VISION_MODEL", "claude-opus-5"),
@@ -43,6 +51,7 @@ def load_settings() -> Settings:
         data_dir=Path(os.getenv("DATA_DIR", "data")),
         out_dir=Path(os.getenv("OUT_DIR", "out")),
         llm_cache=os.getenv("LLM_CACHE", "0") == "1",
+        llm_base_url=base_url,
     )
 
 

@@ -44,6 +44,29 @@ LATE_PENALTY = {
 }
 DEFAULT_TERMS_DAYS = 30
 
+# From costs.md section 5: urgent call-outs Sep-Nov 2026, recorded by the founder.
+# (date, branch, equipment, contractor, days_broken, delayed_by_unpaid_invoices)
+DOWNTIME = [
+    ("2026-09-08", "B12", "ac", "V004", 2.0, False),
+    ("2026-09-17", "B07", "ac", "V004", 3.0, True),
+    ("2026-09-26", "B09", "fridge", "V003", 1.5, True),
+    ("2026-10-06", "B07", "fridge", "V003", 3.0, True),
+    ("2026-10-19", "B03", "fridge", "V003", 2.5, True),
+    ("2026-10-22", "B12", "ac", "V004", 4.0, True),
+    ("2026-11-04", "B05", "fridge", "V013", 0.5, False),
+    ("2026-11-12", "B09", "fridge", "V003", 2.0, True),
+    ("2026-11-25", "B07", "ac", "V004", 3.5, True),
+]
+DOWNTIME_MONTHS = 3  # the log covers September to November
+NORMAL_OUTAGE_DAYS = 0.5  # costs.md section 4: a contractor who comes on time
+
+
+def equipment_day_cost(equipment: str, month: int) -> int:
+    """AMD per day while broken, from costs.md section 4."""
+    if equipment == "fridge":
+        return 150_000
+    return 60_000 if 6 <= month <= 9 else 12_000  # AC: summer vs winter
+
 # Branch names. B03/B05/B07/B09/B12 are named in the costs.md downtime log;
 # B02 is Gor Manukyan's branch (Arabkir), who is the only other pharmacist
 # named in interviews.md. The rest are not named anywhere in the materials.
@@ -360,8 +383,32 @@ def main() -> None:
     })
     show("4j. Small invoices (Gor's '<50,000 without the founder' idea)", small_tbl)
 
-    # ---- 5. claims table
-    show("5. Every claim in process.md and interviews.md, tested", claims_table(inv, ev, appr, paid))
+    # ---- 5. what the slowness costs, and what fixing it is worth
+    show("5a. What slow payment costs per month", cost_of_slowness(paid, months),
+         "downtime is from the costs.md call-out log (Sep-Nov), not the event data")
+    show("5b. Where the avoidable days are", avoidable_days(inv),
+         "invoice-days per month that a faster process would give back")
+    show("5c. Modelled effect of fixing each thing", what_if(inv),
+         "a model, not a measurement: each line re-times the stage and recomputes the total")
+
+    noq = inv[~inv.has_query]
+    q = inv[inv.has_query]
+    qmin = ev[ev.step.isin(["problem_found", "query_sent"])].effort_min.sum()
+    loop = pd.DataFrame([
+        ("invoices that hit the loop", f"{len(q)} of {len(inv)} ({inv.has_query.mean()*100:.0f}%)"),
+        ("days added to their cycle", f"{q.total.median()-noq.total.median():.1f} "
+                                      f"({q.total.median():.1f} d vs {noq.total.median():.1f} d)"),
+        ("invoice-days per month spent in the loop", f"{inv.query_loop.sum()/months:.0f}"),
+        ("needing a second round", f"{int((q.query_rounds>1).sum())} of {len(q)}"),
+        ("accountant hours per month writing queries", f"{qmin/60/months:.1f}"),
+        ("that time costs, per month", f"{qmin/60/months*HOURLY_COST['accountant']:,.0f} AMD"),
+    ], columns=["measure", "value"])
+    show("5d. The query loop in context", loop,
+         "kept out of 5b: the loop's duration is the supplier's time, and its late "
+         "start is already counted in the typing-and-checking line")
+
+    # ---- 6. claims table
+    show("6. Every claim in process.md and interviews.md, tested", claims_table(inv, ev, appr, paid))
 
     OUT.mkdir(parents=True, exist_ok=True)
     for name, frame in tables.items():
@@ -373,6 +420,107 @@ def slugify(name: str) -> str:
     """'2a. Stage durations, all invoices' -> '2a_stage_durations_all_invoices'."""
     slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
     return slug[:70]
+
+
+def cost_of_slowness(paid: pd.DataFrame, months: float) -> pd.DataFrame:
+    """AMD per month lost because invoices are paid late, from three sources."""
+    # 1. Equipment left broken because a contractor would not come until paid.
+    excess = 0
+    for date, _branch, equip, _vendor, days, unpaid in DOWNTIME:
+        if not unpaid:
+            continue
+        month = int(date[5:7])
+        excess += (days - NORMAL_OUTAGE_DAYS) * equipment_day_cost(equip, month)
+    downtime = excess / DOWNTIME_MONTHS
+
+    # 2. Early-payment discounts we did not earn.
+    disc = paid[paid.vendor_id.isin(EARLY_DISCOUNT)].copy()
+    disc["win"] = disc.vendor_id.map(lambda v: EARLY_DISCOUNT[v][1])
+    disc["rate"] = disc.vendor_id.map(lambda v: EARLY_DISCOUNT[v][0])
+    missed = disc[disc.total > disc.win]
+    discounts = (missed.amount_amd * missed.rate).sum() / months
+
+    # 3. Contractual late-payment penalties accrued.
+    late = paid.copy()
+    late["terms"] = late.vendor_id.map(lambda v: LATE_PENALTY.get(v, (DEFAULT_TERMS_DAYS, 0))[0])
+    late["rate"] = late.vendor_id.map(lambda v: LATE_PENALTY.get(v, (DEFAULT_TERMS_DAYS, 0))[1])
+    late["days_late"] = (late.total - late.terms).clip(lower=0)
+    penalties = (late.amount_amd * late.rate * late.days_late).sum() / months
+
+    rows = [
+        ("Equipment broken while contractors wait for payment", round(downtime)),
+        ("Early-payment discounts not earned", round(discounts)),
+        ("Late-payment penalties accrued", round(penalties)),
+        ("TOTAL", round(downtime + discounts + penalties)),
+    ]
+    return pd.DataFrame(rows, columns=["source", "amd_per_month"])
+
+
+def avoidable_days(inv: pd.DataFrame) -> pd.DataFrame:
+    """Invoice-days per month lost at each stage, each against a stated target.
+
+    The query loop is deliberately NOT a line here. Its 6.61-day median is the
+    supplier's reply time, which we do not control, and the part we do control
+    - that the loop starts only after typing and checking - is already counted
+    in the first line. Counting it again would double-count the same days.
+    """
+    months = (inv.invoice_date.max() - inv.invoice_date.min()).days / 30.44
+    fast_confirm = inv[~inv.branch_id.isin(SLOW_BRANCHES)].clean_to_confirmed.median()
+    email_arrival = inv[inv.channel == "email"].invoice_to_received.median()
+    slow, paper = inv.branch_id.isin(SLOW_BRANCHES), inv.channel == "paper"
+
+    items = [
+        ("Typing and checking (received -> checked)", "0.1 d (system does it on arrival)",
+         (inv.received_to_entered + inv.entered_to_checked - 0.1).clip(lower=0), len(inv)),
+        ("Founder approval (confirmed -> approved)", "1 d (approve daily)",
+         (inv.confirmed_to_approved - 1).clip(lower=0), inv.confirmed_to_approved.notna().sum()),
+        ("Payment (approved -> paid)", "0.5 d (upload daily, not Tue/Thu)",
+         (inv.approved_to_paid - 0.5).clip(lower=0), inv.approved_to_paid.notna().sum()),
+        ("Confirmation at Erebuni, Avan, Nubarashen", f"{fast_confirm:.2f} d (the other nine branches)",
+         ((inv.clean_to_confirmed - fast_confirm).clip(lower=0)).where(slow, 0), int(slow.sum())),
+        ("Paper invoices reaching the office", f"{email_arrival:.2f} d (what email takes)",
+         ((inv.invoice_to_received - email_arrival).clip(lower=0)).where(paper, 0), int(paper.sum())),
+    ]
+    out = pd.DataFrame(
+        [(s, t, d.sum(), n) for s, t, d, n in items],
+        columns=["stage", "target", "days_total", "invoices_affected"])
+    out["invoice_days_per_month"] = (out.days_total / months).round(0)
+    out["share_of_avoidable_%"] = (out.days_total / out.days_total.sum() * 100).round(1)
+    return out.sort_values("invoice_days_per_month", ascending=False).drop(columns="days_total")
+
+
+def what_if(inv: pd.DataFrame) -> pd.DataFrame:
+    """Re-time stages and recompute the total. A model with stated assumptions."""
+    paid = inv[inv.is_paid].copy()
+    fast_confirm = inv[~inv.branch_id.isin(SLOW_BRANCHES)].clean_to_confirmed.median()
+    email_arrival = inv[inv.channel == "email"].invoice_to_received.median()
+    slow = paid.branch_id.isin(SLOW_BRANCHES)
+    paper = paid.channel == "paper"
+
+    # Each saving is per invoice, in days, and never negative.
+    save_entry = (paid.received_to_entered + paid.entered_to_checked - 0.1).clip(lower=0)
+    save_confirm = ((paid.clean_to_confirmed - fast_confirm).clip(lower=0)).where(slow, 0)
+    save_appr = (paid.confirmed_to_approved - 1).clip(lower=0)
+    save_paper = ((paid.invoice_to_received - email_arrival).clip(lower=0)).where(paper, 0)
+
+    scenarios = [
+        ("Today", pd.Series(0.0, index=paid.index)),
+        ("A. Automate typing + checking (Part 2)", save_entry),
+        ("B. A + ask the branch at arrival, not after the check", save_entry + save_confirm),
+        ("C. B + founder approves daily instead of Sat/Wed", save_entry + save_confirm + save_appr),
+        ("D. C + paper suppliers send a photo or email", save_entry + save_confirm + save_appr + save_paper),
+    ]
+    rows = []
+    for label, saving in scenarios:
+        new = (paid.total - saving).clip(lower=0)
+        rows.append({
+            "scenario": label,
+            "median_days": round(new.median(), 1),
+            "p90_days": round(new.quantile(0.9), 1),
+            "paid_within_10d_%": round((new <= 10).mean() * 100, 1),
+            "days_saved_vs_today": round(paid.total.median() - new.median(), 1),
+        })
+    return pd.DataFrame(rows)
 
 
 def claims_table(inv: pd.DataFrame, ev: pd.DataFrame, appr: pd.DataFrame,

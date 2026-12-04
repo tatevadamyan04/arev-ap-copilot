@@ -1,0 +1,22 @@
+file,vendor_want,vendor_got,vendor_ok,name_only_got,name_only_ok,branch_want,branch_got,branch_ok,po_want,po_got,po_ok,why_vendor,why_branch,why_po
+CTS-00871.pdf,V003,V003,True,V003,True,B04,B04,True,PO-2026-0412,PO-2026-0412,True,tax number 02234567 matched exactly,branch alias 'ajapnyak' found in the text,order number quoted on the invoice
+CTS-00879.pdf,V003,V003,True,V003,True,B09,B09,True,CT-2026-015,CT-2026-015,True,tax number 02234567 matched exactly,branch alias 'avan' found in the text,order number quoted on the invoice
+ChistoPro_77.pdf,V010,V010,True,V010,True,B09,B09,True,CT-2026-004,CT-2026-004,True,tax number 02890123 matched exactly,branch alias 'аван' found in the text,order number quoted on the invoice
+ECS-2026-0103.pdf,V007,V007,True,V007,True,B10,B10,True,PO-2026-0462,PO-2026-0462,True,tax number 01678901 matched exactly,branch alias 'kanaker-zeytun' found in the text,order number quoted on the invoice
+ECS-2026-0110.pdf,V007,V007,True,V007,True,B11,B11,True,PO-2026-0484,PO-2026-0484,True,tax number 01678901 matched exactly,branch alias 'nork-marash' found in the text,order number quoted on the invoice
+FME-2026-044.pdf,V009,V009,True,V009,True,B01,B01,True,PO-2026-0450,PO-2026-0450,True,tax number 02789012 matched exactly,branch alias 'kentron' found in the text,order number quoted on the invoice
+KlimatPro_KP-0342.pdf,V004,V004,True,V004,True,B10,B10,True,PO-2026-0438,PO-2026-0438,True,tax number 02345678 matched exactly,branch alias 'канакер-зейтун' found in the text,order number quoted on the invoice
+MT-2026-1101.pdf,V001,V001,True,V001,True,B01,B01,True,CT-2026-001,CT-2026-001,True,tax number 00845123 matched exactly,branch alias 'կենտրոն' found in the text,order number quoted on the invoice
+MT-2026-1103.pdf,V001,V001,True,V001,True,B07,B07,True,CT-2026-003,CT-2026-003,True,tax number 00845123 matched exactly,branch alias 'էրեբունի' found in the text,order number quoted on the invoice
+PaketService_PS-127.pdf,V006,V006,True,V006,True,B08,B08,True,PO-2026-0472,PO-2026-0472,True,tax number 01567890 matched exactly,branch alias 'нор норк' found in the text,order number quoted on the invoice
+PaperPlus_PP-5521.pdf,V005,V005,True,V005,True,B06,B06,True,PO-2026-0420,PO-2026-0420,True,tax number 01456789 matched exactly,branch alias 'շենգավիթ' found in the text,order number quoted on the invoice
+PaperPlus_PP-5544.pdf,V005,V005,True,V005,True,B07,B07,True,PO-2026-0460,PO-2026-0460,True,tax number 01456789 matched exactly,branch alias 'էրեբունի' found in the text,order number quoted on the invoice
+VS-26-1188.pdf,V002,V002,True,V002,True,B05,B05,True,CT-2026-011,CT-2026-011,True,tax number 00912456 matched exactly,branch alias 'մալաթիա' found in the text,order number quoted on the invoice
+email_2026-11-07_ecoclean.eml,V007,V007,True,V007,True,B08,B08,True,PO-2026-0431,PO-2026-0431,True,tax number 01678901 matched exactly,branch alias 'nor nork' found in the text,order number quoted on the invoice
+email_2026-11-12_ecoclean.eml,V007,V007,True,V007,True,B05,B05,True,PO-2026-0455,PO-2026-0455,True,tax number 01678901 matched exactly,branch alias 'malatia' found in the text,order number quoted on the invoice
+email_2026-11-17_cooltech.eml,V003,V003,True,V003,True,B06,B06,True,PO-2026-0470,PO-2026-0470,True,tax number 02234567 matched exactly,branch alias 'shengavit' found in the text,order number quoted on the invoice
+email_2026-11-20_paketservice.eml,V006,V006,True,V006,True,B03,B03,True,PO-2026-0425,PO-2026-0425,True,tax number 01567890 matched exactly,branch alias 'давташен' found in the text,order number quoted on the invoice
+email_2026-11-25_fastfix.eml,(none),(none),True,(none),True,B05,B05,True,(none),(none),True,no vendor name scored 82+ (best 67),branch alias 'malatia' found in the text,no order quoted and no vendor to search by
+email_2026-12-01_maqurtun.eml,V001,V001,True,V001,True,B03,B03,True,CT-2026-002,CT-2026-002,True,tax number 00845123 matched exactly,branch alias 'դավթաշեն' found in the text,order number quoted on the invoice
+email_2026-12-03_maqurtun_reminder.eml,V001,V001,True,V001,True,B01,B01,True,CT-2026-001,CT-2026-001,True,tax number 00845123 matched exactly,branch alias 'կենտրոն' found in the text,order number quoted on the invoice
+email_2026-12-04_vahan.eml,V002,V002,True,V002,True,B12,B12,True,CT-2026-012,CT-2026-012,True,tax number 00912456 matched exactly,branch alias 'նուբարաշեն' found in the text,order number quoted on the invoice

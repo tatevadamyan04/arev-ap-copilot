@@ -1,0 +1,7 @@
+rank,stage,target,median_extra_wait_d,invoices_affected,invoices_per_month,invoice_days_per_month
+1,Arrival to checked (typing + checking),"0.1 d, done on arrival",3.93,897,303.0,1189.0
+2,Approved to paid (Tue/Thu batching),"0.5 d, pay daily",2.62,879,297.0,780.0
+3,Confirmed to approved (founder),"1 d, approve daily",1.96,879,297.0,582.0
+4,Clean to confirmed at the 3 slow branches,"1.59 d, the other nine",6.11,240,81.0,495.0
+5,"Invoice date to arrival, paper only","0.74 d, as fast as email",3.92,271,92.0,360.0
+6,Second query round,"0, caught in one pass",7.01,64,22.0,154.0

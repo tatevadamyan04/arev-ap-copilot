@@ -1,0 +1,6 @@
+,stage,target,invoices_affected,invoice_days_per_month,share_of_avoidable_%
+0,Typing and checking (received -> checked),0.1 d (system does it on arrival),897,1203.0,32.5
+1,Founder approval (confirmed -> approved),1 d (approve daily),879,1033.0,27.9
+2,Payment (approved -> paid),"0.5 d (upload daily, not Tue/Thu)",879,579.0,15.7
+3,"Confirmation at Erebuni, Avan, Nubarashen",1.59 d (the other nine branches),240,536.0,14.5
+4,Paper invoices reaching the office,0.74 d (what email takes),271,348.0,9.4
