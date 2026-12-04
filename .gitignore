@@ -24,3 +24,6 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Scratch key-check script, not part of the deliverable.
+test_key.py

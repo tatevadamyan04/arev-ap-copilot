@@ -11,6 +11,7 @@ from rapidfuzz import fuzz
 
 from arev_ap.llm import FakeLLMClient, LLMResponse
 from arev_ap.match import (
+    match_invoice,
     NAME_THRESHOLD, VENDOR_SCORER, Reference, col, match_branch, match_confirmation,
     match_lines, match_po, match_vendor,
 )
@@ -251,3 +252,30 @@ def test_a_line_that_is_on_no_order_is_still_unmatched(ref: Reference) -> None:
     """Widening identification must not start matching everything."""
     line = {"description": "Պատուհանների լվացում", "unit_price": "3000"}
     assert match_lines([line], "PO-2026-0412", ref)[0].po_line_id is None
+
+
+def test_branch_comes_from_the_order_when_the_text_does_not_resolve(ref: Reference) -> None:
+    """Regression: the alias table only knows spellings we have already seen.
+
+    A Russian invoice writing the branch as "Кентрон" (transliteration) rather
+    than "Центр" (translation) resolved to no branch, which lost the
+    confirmation lookup and produced a false NO_CONFIRMATION. The order itself
+    records the branch, and that is our own data rather than a guess.
+    """
+    got = match_invoice(
+        supplier_name="ООО «Ажур Клининг»", supplier_tin="03012345",
+        branch_text="Кентрон, ул. Абовяна 20", quoted_po="PO-2026-0501",
+        invoice_date=date(2026, 12, 2), invoice_lines=[], ref=ref)
+    assert got.branch.value == "B01"
+    assert "taken from order" in got.branch.how
+    assert got.confirmation.found          # which is what the fallback is for
+
+
+def test_a_contract_covering_every_branch_does_not_name_one(ref: Reference) -> None:
+    """ALL means all, so it cannot tell us which branch this invoice is for."""
+    from arev_ap.match import branch_from_order
+    rows = ref.purchase_orders
+    every = rows[rows[col("purchase_orders", "branch_id")] == "ALL"]
+    if every.empty:
+        pytest.skip("no ALL-branch contract in the reference data")
+    assert branch_from_order(every.iloc[0][col("purchase_orders", "po_number")], ref) is None

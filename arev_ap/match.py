@@ -244,6 +244,19 @@ def _closest_by_description(rows: pd.DataFrame, descriptions: list[str]) -> pd.D
     return rows[scores >= max(best - 5, NAME_THRESHOLD)] if best >= NAME_THRESHOLD else rows
 
 
+def branch_from_order(po_number: str | None, ref: Reference) -> Match | None:
+    """The branch an order was raised for, when the invoice text did not say."""
+    if not po_number:
+        return None
+    rows = _po_rows(ref, po_number)
+    branches = {b for b in rows[col("purchase_orders", "branch_id")] if b and b != "ALL"}
+    if len(branches) != 1:
+        return None                      # a contract covering every branch tells us nothing
+    only = branches.pop()
+    return Match(only, how=f"branch taken from order {po_number}, "
+                           "which the invoice text did not resolve to", score=70.0)
+
+
 # ------------------------------------------------------------- PO lines
 @dataclass
 class LineMatch:
@@ -511,6 +524,14 @@ def match_invoice(*, supplier_name: str | None, supplier_tin: str | None,
     branch = match_branch(branch_text)
     po = match_po(quoted_po, vendor.value, branch.value, invoice_date, ref,
                   [str(l.get("description") or "") for l in invoice_lines])
+
+    # The alias table only knows the spellings we have seen. When it fails but
+    # the invoice quotes an order, the order already says which branch it is
+    # for - a fact from our own records, which beats guessing at a spelling.
+    # Without this a branch written "Кентрон" instead of "Центр" loses the
+    # confirmation lookup and the invoice is wrongly reported unconfirmed.
+    if not branch.found and po.found:
+        branch = branch_from_order(po.value, ref) or branch
     confirmation = match_confirmation(vendor.value, branch.value, po.value, invoice_date,
                                       ref, emergency=emergency)
     lines = match_lines(invoice_lines, po.value, ref, client) if po.found else []
