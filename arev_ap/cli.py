@@ -141,6 +141,9 @@ def queue(
         typer.echo(f"{file} is not in {board.queue_path}")
         raise typer.Exit(code=2)
 
+    # "approve" + "ed" is "approveed". Only this verb ends in a silent e.
+    past = action.rstrip("e") + "ed"
+
     rule = None
     if comment.strip():
         try:
@@ -155,12 +158,13 @@ def queue(
         if typer.confirm("Store it and apply it on the next run?", default=False):
             board.store_rule(rule)
             board.record(file, action, comment, rule_id=rule.id)
-            typer.echo(f"{action}ed {file}; stored {rule.id}.")
+            typer.echo(f"{past} {file}; stored {rule.id}.")
             return
         typer.echo("Rule discarded.")
 
     board.record(file, action, comment)
-    typer.echo(f"{action}ed {file}. Recorded in {board.decisions_path}. Nothing was sent.")
+    typer.echo(f"{past} {file}. Recorded in {board.decisions_path}. "
+               "Nothing was sent.")
 
 
 if __name__ == "__main__":
