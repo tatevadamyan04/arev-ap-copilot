@@ -27,3 +27,6 @@ venv/
 
 # Scratch key-check script, not part of the deliverable.
 test_key.py
+
+# Amra Construction's brief. Kept locally, never published.
+docs/Take-Home_Task.pdf
