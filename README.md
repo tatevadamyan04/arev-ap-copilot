@@ -20,7 +20,7 @@ cp .env.example .env          # then fill in LLM_API_KEY
 ```
 
 Python 3.11+. Tests run without an API key: `.venv/bin/python -m pytest -q`
-(261 tests).
+(268 tests).
 
 ### Environment variables (`.env`, never committed)
 
@@ -132,7 +132,7 @@ Everything else — matching, arithmetic, policy, precedence — is deterministi
 and unit-tested. The reason is accountability: the founder has to be able to
 ask "why is this REJECT?" and get an answer that is a rule and a row in a CSV,
 not a model's opinion. It also makes the system testable without an API key,
-which is how 261 tests run offline.
+which is how 268 tests run offline.
 
 **One outcome per input file, always.** Every failure is caught per invoice and
 becomes `NEEDS_REVIEW + EXTRACTION_FAILED` with the error as evidence. The run
@@ -201,7 +201,7 @@ See `tests/test_untrusted_invoice_text.py` (23 cases).
 arev_ap/     cli, config, models, ingest, extract, normalize, match,
              rules, founder_rules, drafts, state, logging_, queue_app,
              pipeline, evaluate, llm
-tests/       261 tests, all offline
+tests/       268 tests, all offline
 analysis/    Part 1 scripts + the harnesses used to find errors
 docs/        brief, error_log.md
 analysis.md  Part 1 memo        report.md  Part 2 report

@@ -22,7 +22,7 @@ deterministic. `rules.py` is the only place an outcome is decided, and a
 structural test fails the build if any other module constructs one.
 
 The reason is accountability. The founder must be able to ask "why REJECT?" and
-get a rule number and a row in a CSV, not a model's opinion. It also means 261
+get a rule number and a row in a CSV, not a model's opinion. It also means 268
 tests run with no API key.
 
 ## Accuracy on the 30 dev invoices
@@ -118,9 +118,13 @@ daily. I would now treat 13.6 as optimistic — see below.
   The invoice still came out right, because the supplier was matched on tax
   number rather than name — but that is a safeguard holding, not a system
   working.
-- **The branch alias table is overfitted.** It was built from the spellings in
-  the dev invoices. The held-out set wrote `Кентрон` where dev wrote `Центр`,
-  the branch did not resolve, and that caused the single held-out error.
+- **The branch alias table is still a list of spellings we have seen.** The
+  held-out set wrote `Кентрон` where dev wrote `Центр` and the branch did not
+  resolve — the single held-out error. Fixed two ways since: the branch is now
+  taken from the quoted order when the printed text does not resolve, and an
+  unknown place name can no longer fuzzy-match a real branch (`error_log.md`
+  8–9). An invoice with an unseen spelling *and* no order number still
+  resolves to no branch.
 - **Results are not reproducible run to run.** Two identical runs of the same
   30 invoices scored 80.0% and 83.3%. Temperature is 0; the model is still not
   deterministic. Any single accuracy figure, including the one above, carries
@@ -149,7 +153,9 @@ daily. I would now treat 13.6 as optimistic — see below.
 
 1. Read line tables with a stronger vision model, or crop the table region and
    transcribe it separately. This is four of the five errors.
-2. Take the branch from the matched order when the printed branch does not
-   resolve, instead of growing the alias list.
+2. ~~Take the branch from the matched order when the printed branch does not
+   resolve~~ — done after a live-session rehearsal on five fresh invoices from
+   suppliers the system had never seen; that rehearsal also found and fixed the
+   fuzzy branch match in entry 8. All five came out correct.
 3. Run each invoice twice and flag disagreement, to turn the ±3 points of
    non-determinism into a visible signal rather than noise.

@@ -168,12 +168,52 @@ is not reintroduced.
 
 ---
 
+## 8. An unknown place name resolved to a real branch
+
+**Found:** live-session rehearsal, on a fresh invoice addressed to
+`Վանաձոր, Տիգրան Մեծի 5` — a town with no Arev branch in it.
+**Symptom:** the branch resolved to **B09 (Ավան)** at 86/100, so the
+confirmation lookup went to a branch that had never seen the goods.
+**Stage:** matching.
+**Cause:** the fuzzy pass scored aliases with `fuzz.partial_ratio`, which takes
+the best-matching *substring*. A four-letter alias therefore scores near 100
+against any longer word sharing four letters. This is the same defect class as
+the vendor-name one in entry 2, in a field I had not re-checked after fixing it
+there.
+**Fix:** compare each alias against same-sized runs of words from the line
+(`_windows`), score with `fuzz.ratio`, and treat a house number as identifying
+rather than typo-tolerant — `Abovyan 3` in Gyumri no longer matches our
+`Abovyan 20`.
+**Generalises:** Vanadzor now scores 50 and is rejected; all 64 aliases still
+resolve to their own branch (asserted by a test), real OCR slips still resolve
+(`Shengavlt` → B06 at 89), and the dev set is unchanged at 25/30.
+
+---
+
+## 9. "Nobody confirmed this" when the invoice named the wrong branch
+
+**Found:** same rehearsal, on an invoice quoting `CT-2026-013` but addressed to
+a branch that contract was not raised for.
+**Symptom:** the only reason given was `NO_CONFIRMATION`, which sends the
+founder to ask a branch that was never asked to confirm anything.
+**Stage:** rule (diagnosis, not decision).
+**Cause:** confirmations are looked up by supplier **and** branch, so a branch
+mismatch always surfaces as a missing confirmation. The rule reported the
+symptom it saw rather than the cause sitting one table away.
+**Fix:** `rule_confirmation` now compares the matched branch against the
+branch the order was raised for and, when they differ, says so in the evidence.
+**Generalises:** evidence only — the outcome is `NEEDS_REVIEW` either way, so
+this cannot change a decision. A contract covering `ALL` branches is ignored,
+since it names no single branch.
+
+---
+
 ## Still open
 
-- **The real end-to-end loop has not been run.** Everything above is matching,
-  rules and safety. Extraction has been exercised only against fakes, so field
-  accuracy is unmeasured and ingest/extraction defects are almost certainly
-  under-counted.
+- **The branch alias table is still a list of spellings we have seen.** Entry 8
+  stopped a wrong branch being guessed, and `branch_from_order` recovers the
+  branch when an order is quoted, but an invoice with an unseen branch spelling
+  and *no* order number still resolves to no branch.
 - **A new supplier could impersonate an existing one by name.** If their tax
   number is absent from `vendors.csv`, matching falls back to the name, and a
   close enough name resolves to the real vendor — inheriting its founder rules
